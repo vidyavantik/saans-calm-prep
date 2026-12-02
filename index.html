@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Saans by Vidyavantik: calm DSA, LLD and HLD interview preparation with guided breathing.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Saans by Vidyavantik: calm DSA, LLD and HLD interview preparation with guided breathing and a practice judge.">
 <title>Saans Calm Prep</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,6 +102,35 @@ footer .wrap{display:grid;gap:12px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--plum);color:#f3effc;padding:10px 16px;border-radius:10px;z-index:8;font-weight:600}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.stmt p{margin:0}
+.stmt code,.cons code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 6px;border-radius:6px}
+pre.ex{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cons{margin:6px 0 0;padding-left:20px}
+textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.55;min-height:340px;tab-size:4;white-space:pre;overflow:auto;background:light-dark(#fbfaff,#17142a)}
+.ide{position:sticky;top:64px}
+.verdict{border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;align-items:baseline}
+.verdict.ok{background:var(--sagebg);color:var(--sage)}
+.verdict.bad{background:var(--coralbg);color:var(--coral)}
+.verdict b{font-family:Lexend,sans-serif;font-size:20px;font-weight:500}
+.verdict p{margin:2px 0 0;color:var(--ink);width:100%}
+#pl-out{display:grid;gap:8px}
+#pl-out>p{margin:0}
+.trow{border-top:1px solid var(--line);padding:8px 0}
+.trow summary{cursor:pointer;font-weight:600}
+.okt{color:var(--sage);font-weight:700}
+.badt{color:var(--coral);font-weight:700}
+.tick{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:14px;font-weight:700}
+.tick.ok{background:var(--sagebg);color:var(--sage);border-color:transparent}
+.tick.tried{color:var(--coral)}
+.prow{cursor:pointer}
+.prow:hover td,.prow:focus-visible td{background:var(--soft)}
+.tag.mid{background:light-dark(#fff1dd,#3a2c14);color:light-dark(#9a5b00,#f3c069)}
+.calm{background:var(--soft);border-radius:12px;padding:12px 14px}
+.calm p{margin:0 0 8px}
+.subs td{padding:6px 8px;font-size:14px}
+@media(max-width:860px){.pv{grid-template-columns:minmax(0,1fr)}.ide{position:static}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fig{min-height:260px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted)}.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .track{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.orb{transition:opacity .4s!important;transform:scale(.8)!important}.orb.out{opacity:.55}}
@@ -135,7 +164,7 @@ a{color:inherit}
 </header>
 
 <nav class="tabs" aria-label="Sections"><div class="wrap band" style="padding-block:8px">
-  <a href="#today">Today</a><a href="#dsa">DSA</a><a href="#lld">LLD</a><a href="#hld">HLD</a><a href="#insights">Insights</a>
+  <a href="#today">Today</a><a href="#dsa">DSA</a><a href="#practice">Practice</a><a href="#lld">LLD</a><a href="#hld">HLD</a><a href="#insights">Insights</a>
 </div></nav>
 
 <main class="band"><div class="wrap" id="view"></div></main>
@@ -187,7 +216,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||!S.problems)S=seed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const toast=m=>{const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)};
+const toast=m=>{document.querySelectorAll(".toast").forEach(x=>x.remove());const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)};
 const armed=btn=>{if(btn.dataset.armed==="1")return true;btn.dataset.armed="1";const old=btn.textContent;btn.textContent="Tap again to confirm";setTimeout(()=>{btn.dataset.armed="";btn.textContent=old},3000);return false};
 
 /* ---------- breathing ---------- */
@@ -280,7 +309,7 @@ function readiness(){
 const weekFocus=()=>{const from=addDays(today(),-6);return S.sessions.filter(s=>s.date>=from).reduce((a,s)=>a+s.minutes,0)};
 
 /* ---------- views ---------- */
-const route=()=>{const h=location.hash.slice(1);return["today","dsa","lld","hld","insights"].includes(h)?h:"today"};
+const route=()=>{const h=location.hash.slice(1);return["today","dsa","practice","lld","hld","insights"].includes(h)?h:"today"};
 const exampleBar=()=>S.example?`<div class="example"><span>You're looking at example entries so you can see how Saans works.</span><button class="btn" data-act="clearex">Clear examples and start fresh</button></div>`:"";
 function bar(label,val,count){const pct=val==null?0:Math.round(val*100);return`<div class="bar"><span>${esc(label)}</span><div class="track"><div class="fill ${val!=null&&val<.5?"lo":""}" style="width:${pct}%"></div></div><span class="num muted">${val==null?"—":pct+"%"}</span></div>`}
 function revisitList(){
@@ -363,11 +392,473 @@ function drawSpark(){
 function render(){
  const v=route();
  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- $("#view").innerHTML=v==="dsa"?vDSA():v==="lld"?vDesign("lld"):v==="hld"?vDesign("hld"):v==="insights"?vInsights():vToday();
+ $("#view").innerHTML=v==="practice"?vPractice():v==="dsa"?vDSA():v==="lld"?vDesign("lld"):v==="hld"?vDesign("hld"):v==="insights"?vInsights():vToday();
  if(ro){ro.disconnect();ro=null}
  const sp=$("#spark");if(sp){ro=new ResizeObserver(drawSpark);ro.observe(sp)}
+ if(v==="practice")practiceAfterRender();
 }
 function rerender(){render();panel();setChips()}
+
+/* ---------- practice judge ---------- */
+const PKEY="saans-practice-v1";
+const PYO=(window.SAANS_PYODIDE||"https://cdn.jsdelivr.net/npm/pyodide@0.26.4/");
+let PR={lang:"javascript",code:{},subs:{},custom:[],solved:{}};
+try{const x=JSON.parse(localStorage.getItem(PKEY)||"null");if(x&&x.code)PR=Object.assign(PR,x)}catch(e){}
+const psave=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+const rint=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const shuffle=(r,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clone=v=>JSON.parse(JSON.stringify(v));
+
+/* helpers shared with the JS worker (stringified into it) */
+function ListNode(val,next){this.val=val===undefined?0:val;this.next=next===undefined?null:next}
+function TreeNode(val,left,right){this.val=val===undefined?0:val;this.left=left===undefined?null:left;this.right=right===undefined?null:right}
+function toList(a){let h=null;for(let i=(a||[]).length-1;i>=0;i--)h=new ListNode(a[i],h);return h}
+function fromList(h){const o=[];let n=0;while(h&&n<200000){o.push(h.val);h=h.next;n++}return o}
+function toTree(a){if(!a||!a.length||a[0]===null)return null;const root=new TreeNode(a[0]),q=[root];let i=1,h=0;while(h<q.length&&i<a.length){const n=q[h++];if(i<a.length&&a[i]!==null){n.left=new TreeNode(a[i]);q.push(n.left)}i++;if(i<a.length&&a[i]!==null){n.right=new TreeNode(a[i]);q.push(n.right)}i++}return root}
+const depthOf=t=>{if(!t)return 0;let d=0,q=[t];while(q.length){d++;const nq=[];for(const n of q){if(n.left)nq.push(n.left);if(n.right)nq.push(n.right)}q=nq}return d};
+
+/* problems: statements written for Saans; expected answers come from the reference solutions below */
+const PROBS=[
+ {id:"two-sum",title:"Two Sum",pattern:"Arrays & hashing",diff:"Easy",fn:"twoSum",py:"two_sum",params:["nums","target"],cmp:"sorted",samples:2,
+  desc:["Given an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to `target`.","Exactly one pair works, and you may not use the same element twice. Return the two indices in any order."],
+  ex:[["nums = [2,7,11,15], target = 9","[0,1]","nums[0] + nums[1] = 2 + 7 = 9"],["nums = [3,2,4], target = 6","[1,2]",""]],
+  cons:["2 ≤ nums.length ≤ 10^5","-10^9 ≤ nums[i], target ≤ 10^9","Exactly one valid answer exists"],
+  hint:"For each number x, the partner you need is target − x. Keep a hash map of numbers you have already seen and their indices.",
+  tests:[[[2,7,11,15],9],[[3,2,4],6],[[3,3],6],[[-1,-2,-3,-4,-5],-8],[[0,4,3,0],0],[[1,5,9,20],14],[[1000000000,-999999999,7,3],10]],
+  big:[()=>{const r=rng(7),n=60000,used=new Set(),a=[];while(a.length<n){const v=2*rint(r,-400000000,400000000);if(!used.has(v)){used.add(v);a.push(v)}}const i=rint(r,0,19999),j=rint(r,40000,59999);let o=2*rint(r,-1000,1000)+1;a[i]=o;return[a,o+a[j]]}]},
+ {id:"valid-parentheses",title:"Valid Parentheses",pattern:"Stack & queue",diff:"Easy",fn:"isValid",py:"is_valid",params:["s"],cmp:"exact",samples:3,
+  desc:["Given a string `s` made only of the characters `( ) { } [ ]`, return `true` if it is valid.","It is valid when every opening bracket is closed by the same type of bracket, and brackets close in the right order."],
+  ex:[["s = \"()[]{}\"","true",""],["s = \"(]\"","false",""],["s = \"([)]\"","false","The brackets close in the wrong order."]],
+  cons:["1 ≤ s.length ≤ 10^5"],hint:"Push opening brackets on a stack. On a closing bracket, the top of the stack must be its matching opener.",
+  tests:[["()[]{}"],["(]"],["([)]"],["{[]}"],["("],["))"],["(((())))"],["{[()()]}["],["]"]],
+  big:[()=>{const r=rng(11),o="([{",c=")]}",st=[];let s="";while(s.length<100000){if(st.length&&(r()<.5||s.length+st.length>=100000)){s+=c[st.pop()]}else{const k=rint(r,0,2);st.push(k);s+=o[k]}}while(st.length)s+=c[st.pop()];return[s]},()=>{const r=rng(12);let s="";for(let i=0;i<50000;i++)s+=r()<.5?"(":"[";let t="";for(let i=s.length-1;i>=0;i--)t+=s[i]==="("?")":"]";return[s+t.slice(0,-1)+"}"]}]},
+ {id:"best-time-stock",title:"Best Time to Buy and Sell Stock",pattern:"Sliding window",diff:"Easy",fn:"maxProfit",py:"max_profit",params:["prices"],cmp:"exact",samples:2,
+  desc:["`prices[i]` is the price of a stock on day `i`. Choose one day to buy and a later day to sell.","Return the maximum profit you can make. If no profit is possible, return `0`."],
+  ex:[["prices = [7,1,5,3,6,4]","5","Buy at 1 on day 1, sell at 6 on day 4."],["prices = [7,6,4,3,1]","0","Prices only fall, so don't trade."]],
+  cons:["1 ≤ prices.length ≤ 10^5","0 ≤ prices[i] ≤ 10^4"],hint:"Walk once through the days, remembering the lowest price so far. Today's best sale is today's price minus that minimum.",
+  tests:[[[7,1,5,3,6,4]],[[7,6,4,3,1]],[[1]],[[2,4,1]],[[3,2,6,5,0,3]],[[1,2]]],
+  big:[()=>{const r=rng(21);return[Array.from({length:100000},()=>rint(r,0,10000))]}]},
+ {id:"longest-unique-substring",title:"Longest Substring Without Repeating Characters",pattern:"Sliding window",diff:"Medium",fn:"lengthOfLongestSubstring",py:"length_of_longest_substring",params:["s"],cmp:"exact",samples:3,
+  desc:["Return the length of the longest substring of `s` in which no character repeats.","A substring is a continuous part of the string."],
+  ex:[["s = \"abcabcbb\"","3","\"abc\" is the longest such substring."],["s = \"bbbbb\"","1",""],["s = \"pwwkew\"","3","\"wke\". Note \"pwke\" is not continuous."]],
+  cons:["0 ≤ s.length ≤ 10^5","s has letters, digits, symbols and spaces"],hint:"Keep a window [left, right]. Remember the last index of each character; when a repeat appears inside the window, move left past it.",
+  tests:[["abcabcbb"],["bbbbb"],["pwwkew"],[""],[" "],["dvdf"],["abba"],["tmmzuxt"]],
+  big:[()=>{const r=rng(31),al="abcdefghijklmnopqrstuvwxyz";let s="";for(let i=0;i<100000;i++)s+=al[rint(r,0,25)];return[s]}]},
+ {id:"binary-search",title:"Binary Search",pattern:"Binary search",diff:"Easy",fn:"search",py:"search",params:["nums","target"],cmp:"exact",samples:2,
+  desc:["`nums` is sorted in ascending order and has no duplicates. Return the index of `target` in `nums`, or `-1` if it is not there.","Aim for O(log n) time."],
+  ex:[["nums = [-1,0,3,5,9,12], target = 9","4",""],["nums = [-1,0,3,5,9,12], target = 2","-1",""]],
+  cons:["1 ≤ nums.length ≤ 10^5","All values are distinct and sorted"],hint:"Keep low and high pointers. Compare the middle value with target and throw away the half that can't contain it.",
+  tests:[[[-1,0,3,5,9,12],9],[[-1,0,3,5,9,12],2],[[5],5],[[5],-5],[[1,3],3],[[1,3,5,7,9,11],1],[[2,4,6,8],8]],
+  big:[()=>{const a=Array.from({length:100000},(_,i)=>i*3-50000);return[a,a[77777]]},()=>{const a=Array.from({length:100000},(_,i)=>i*3-50000);return[a,1]}]},
+ {id:"max-subarray",title:"Maximum Subarray",pattern:"DP 1-D",diff:"Medium",fn:"maxSubArray",py:"max_sub_array",params:["nums"],cmp:"exact",samples:3,
+  desc:["Return the largest sum of a non-empty, continuous subarray of `nums`."],
+  ex:[["nums = [-2,1,-3,4,-1,2,1,-5,4]","6","[4,-1,2,1] has the largest sum, 6."],["nums = [1]","1",""],["nums = [5,4,-1,7,8]","23",""]],
+  cons:["1 ≤ nums.length ≤ 10^5","-10^4 ≤ nums[i] ≤ 10^4"],hint:"At each index, the best subarray ending here either starts fresh at nums[i] or extends the best one ending at i − 1 (Kadane's idea).",
+  tests:[[[-2,1,-3,4,-1,2,1,-5,4]],[[1]],[[5,4,-1,7,8]],[[-3,-1,-2]],[[0,-1,0]],[[2,-1,2,-1,2]]],
+  big:[()=>{const r=rng(41);return[Array.from({length:100000},()=>rint(r,-10000,10000))]}]},
+ {id:"merge-intervals",title:"Merge Intervals",pattern:"Intervals",diff:"Medium",fn:"merge",py:"merge",params:["intervals"],cmp:"exact",samples:2,
+  desc:["Given a list of intervals `[start, end]`, merge all overlapping intervals and return the result sorted by start.","Intervals that only touch (one ends where the next starts) also merge."],
+  ex:[["intervals = [[1,3],[2,6],[8,10],[15,18]]","[[1,6],[8,10],[15,18]]",""],["intervals = [[1,4],[4,5]]","[[1,5]]","They touch at 4."]],
+  cons:["1 ≤ intervals.length ≤ 10^4","0 ≤ start ≤ end ≤ 10^4","The input may not be sorted"],hint:"Sort by start. Then each interval either extends the last merged one or starts a new one.",
+  tests:[[[[1,3],[2,6],[8,10],[15,18]]],[[[1,4],[4,5]]],[[[1,4],[0,4]]],[[[1,4],[2,3]]],[[[5,6],[1,2]]],[[[2,3],[4,5],[6,7],[8,9],[1,10]]]],
+  big:[()=>{const r=rng(51);return[Array.from({length:20000},()=>{const s=rint(r,0,10000);return[s,Math.min(10000,s+rint(r,0,3))]})]}]},
+ {id:"number-of-islands",title:"Number of Islands",pattern:"Graphs",diff:"Medium",fn:"numIslands",py:"num_islands",params:["grid"],cmp:"exact",samples:2,
+  desc:["`grid` is a list of equal-length strings made of `'1'` (land) and `'0'` (water).","An island is a group of land cells connected up, down, left or right. Return the number of islands."],
+  ex:[["grid = [\"11110\",\"11010\",\"11000\",\"00000\"]","1",""],["grid = [\"11000\",\"11000\",\"00100\",\"00011\"]","3",""]],
+  cons:["1 ≤ rows, columns ≤ 300"],hint:"Scan every cell. When you find unvisited land, count an island and flood-fill (BFS or DFS) all land connected to it.",
+  tests:[[["11110","11010","11000","00000"]],[["11000","11000","00100","00011"]],[["0"]],[["1"]],[["101","010","101"]],[["111","101","111"]]],
+  big:[()=>{const r=rng(61);return[Array.from({length:120},()=>Array.from({length:120},()=>r()<.45?"1":"0").join(""))]}]},
+ {id:"climbing-stairs",title:"Climbing Stairs",pattern:"DP 1-D",diff:"Easy",fn:"climbStairs",py:"climb_stairs",params:["n"],cmp:"exact",samples:2,
+  desc:["A staircase has `n` steps. Each move, you climb 1 or 2 steps.","In how many distinct ways can you reach the top?"],
+  ex:[["n = 2","2","1+1 or 2"],["n = 3","3","1+1+1, 1+2 or 2+1"]],cons:["1 ≤ n ≤ 45"],hint:"Ways(n) = Ways(n − 1) + Ways(n − 2). Plain recursion repeats work; build up from the bottom instead.",
+  tests:[[2],[3],[1],[5],[10],[30],[45]]},
+ {id:"top-k-frequent",title:"Top K Frequent Elements",pattern:"Heaps",diff:"Medium",fn:"topKFrequent",py:"top_k_frequent",params:["nums","k"],cmp:"sorted",samples:2,
+  desc:["Return the `k` values that appear most often in `nums`, in any order.","The answer is guaranteed to be unique."],
+  ex:[["nums = [1,1,1,2,2,3], k = 2","[1,2]",""],["nums = [1], k = 1","[1]",""]],
+  cons:["1 ≤ nums.length ≤ 10^5","1 ≤ k ≤ number of distinct values"],hint:"Count with a hash map, then keep the k largest counts with a heap of size k (or bucket by count).",
+  tests:[[[1,1,1,2,2,3],2],[[1],1],[[4,4,-1,-1,-1,2],1],[[5,3,5,3,5,7,7,7,7],2]],
+  big:[()=>{const r=rng(71),a=[];[[900001,3000],[900002,2500],[900003,2000],[900004,1500],[900005,1000]].forEach(([v,c])=>{for(let i=0;i<c;i++)a.push(v)});for(let i=0;i<20000;i++){const v=rint(r,0,800000);a.push(v);if(r()<.3)a.push(v)}return[shuffle(r,a),5]}]},
+ {id:"coin-change",title:"Coin Change",pattern:"DP 1-D",diff:"Medium",fn:"coinChange",py:"coin_change",params:["coins","amount"],cmp:"exact",samples:3,
+  desc:["You have unlimited coins of each value in `coins`. Return the fewest coins needed to make exactly `amount`.","If it can't be done, return `-1`."],
+  ex:[["coins = [1,2,5], amount = 11","3","5 + 5 + 1"],["coins = [2], amount = 3","-1",""],["coins = [1], amount = 0","0",""]],
+  cons:["1 ≤ coins.length ≤ 12","0 ≤ amount ≤ 10^4"],hint:"Greedy fails (try coins [1,3,4] and amount 6). Let best[x] be the fewest coins for x, and build it from best[x − coin].",
+  tests:[[[1,2,5],11],[[2],3],[[1],0],[[1,3,4],6],[[2,5,10,1],27],[[3,7],5]],
+  big:[()=>[[1,7,13,29,61],9999],()=>[[7,11,23],5000],()=>[[186,419,83,408],6249]]},
+ {id:"product-except-self",title:"Product of Array Except Self",pattern:"Arrays & hashing",diff:"Medium",fn:"productExceptSelf",py:"product_except_self",params:["nums"],cmp:"exact",samples:2,
+  desc:["Return an array `answer` where `answer[i]` is the product of all elements of `nums` except `nums[i]`.","Do it in O(n) time without using division."],
+  ex:[["nums = [1,2,3,4]","[24,12,8,6]",""],["nums = [-1,1,0,-3,3]","[0,0,9,0,0]",""]],
+  cons:["2 ≤ nums.length ≤ 10^5","Every prefix and suffix product fits in a 32-bit integer"],hint:"answer[i] = (product of everything to the left) × (product of everything to the right). Two passes are enough.",
+  tests:[[[1,2,3,4]],[[-1,1,0,-3,3]],[[2,3]],[[0,0]],[[5,0,2]]],
+  big:[()=>{const r=rng(81),a=Array.from({length:100000},()=>r()<.5?1:-1);for(let i=0;i<18;i++)a[rint(r,0,99999)]=2;return[a]}]},
+ {id:"valid-anagram",title:"Valid Anagram",pattern:"Arrays & hashing",diff:"Easy",fn:"isAnagram",py:"is_anagram",params:["s","t"],cmp:"exact",samples:2,
+  desc:["Return `true` if `t` uses exactly the same letters as `s`, the same number of times (an anagram)."],
+  ex:[["s = \"anagram\", t = \"nagaram\"","true",""],["s = \"rat\", t = \"car\"","false",""]],
+  cons:["1 ≤ s.length, t.length ≤ 5 × 10^4","Lowercase English letters"],hint:"Count each letter in s, subtract counts for t, and check every count returns to zero.",
+  tests:[["anagram","nagaram"],["rat","car"],["a","ab"],["ab","ba"],["aacc","ccac"]],
+  big:[()=>{const r=rng(91),al="abcdefghijklmnopqrstuvwxyz",s=Array.from({length:50000},()=>al[rint(r,0,25)]);return[s.join(""),shuffle(r,[...s]).join("")]},()=>{const r=rng(92),al="abcdefghijklmnopqrstuvwxyz",s=Array.from({length:50000},()=>al[rint(r,0,25)]),t=shuffle(r,[...s]);t[0]=t[0]==="a"?"b":"a";return[s.join(""),t.join("")]}]},
+ {id:"course-schedule",title:"Course Schedule",pattern:"Graphs",diff:"Medium",fn:"canFinish",py:"can_finish",params:["numCourses","prerequisites"],cmp:"exact",samples:2,
+  desc:["There are `numCourses` courses labelled `0` to `numCourses − 1`. Each pair `[a, b]` in `prerequisites` means you must finish course `b` before course `a`.","Return `true` if you can finish every course."],
+  ex:[["numCourses = 2, prerequisites = [[1,0]]","true",""],["numCourses = 2, prerequisites = [[1,0],[0,1]]","false","Each course waits for the other: a cycle."]],
+  cons:["1 ≤ numCourses ≤ 2000","0 ≤ prerequisites.length ≤ 6000"],hint:"This asks whether the graph has a cycle. Topological sort (Kahn's algorithm with in-degrees) finishes all nodes only if there is none.",
+  tests:[[2,[[1,0]]],[2,[[1,0],[0,1]]],[1,[]],[3,[[1,0],[2,1]]],[3,[[0,1],[1,2],[2,0]]],[4,[[1,0],[2,0],[3,1],[3,2]]]],
+  big:[()=>{const r=rng(101),n=1500,e=[];for(let i=0;i<6000;i++){const a=rint(r,0,n-2),b=rint(r,a+1,Math.min(n-1,a+40));e.push([b,a])}return[n,e]},()=>{const r=rng(102),n=1500,e=[];for(let i=0;i<6000;i++){const a=rint(r,0,n-2),b=rint(r,a+1,Math.min(n-1,a+40));e.push([b,a])}const x=e[4321];e.push([x[1],x[0]]);return[n,e]}]},
+ {id:"subsets",title:"Subsets",pattern:"Backtracking",diff:"Medium",fn:"subsets",py:"subsets",params:["nums"],cmp:"nested",samples:2,
+  desc:["`nums` has distinct integers. Return every possible subset (the power set), including the empty one.","Subsets may be returned in any order, and the numbers inside each subset in any order."],
+  ex:[["nums = [1,2,3]","[[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]",""],["nums = [0]","[[],[0]]",""]],
+  cons:["1 ≤ nums.length ≤ 12","All values are distinct"],hint:"For each number you either take it or skip it. Backtracking (or doubling the list of subsets one number at a time) builds all 2^n.",
+  tests:[[[1,2,3]],[[0]],[[4,1,0]],[[-1,5]]],big:[()=>{const r=rng(111);return[shuffle(r,Array.from({length:12},(_,i)=>i*7-30))]}]},
+ {id:"longest-common-subsequence",title:"Longest Common Subsequence",pattern:"DP 2-D",diff:"Medium",fn:"longestCommonSubsequence",py:"longest_common_subsequence",params:["text1","text2"],cmp:"exact",samples:3,
+  desc:["Return the length of the longest subsequence that `text1` and `text2` share.","A subsequence keeps characters in order but doesn't need them to be next to each other."],
+  ex:[["text1 = \"abcde\", text2 = \"ace\"","3","\"ace\""],["text1 = \"abc\", text2 = \"abc\"","3",""],["text1 = \"abc\", text2 = \"def\"","0",""]],
+  cons:["1 ≤ text1.length, text2.length ≤ 1000"],hint:"Let dp[i][j] be the answer for the first i characters of text1 and first j of text2. Match: 1 + dp[i−1][j−1]. Otherwise the max of dropping one character.",
+  tests:[["abcde","ace"],["abc","abc"],["abc","def"],["bsbininm","jmjkbkjkv"],["oxcpqrsvwf","shmtulqrypy"]],
+  big:[()=>{const r=rng(121),al="acgt",f=n=>Array.from({length:n},()=>al[rint(r,0,3)]).join("");return[f(700),f(700)]}]},
+ {id:"single-number",title:"Single Number",pattern:"Bits & math",diff:"Easy",fn:"singleNumber",py:"single_number",params:["nums"],cmp:"exact",samples:2,
+  desc:["Every value in `nums` appears exactly twice, except one value that appears once. Return that value.","Aim for O(n) time and O(1) extra space."],
+  ex:[["nums = [2,2,1]","1",""],["nums = [4,1,2,1,2]","4",""]],cons:["1 ≤ nums.length ≤ 10^5 (odd)"],hint:"x XOR x = 0 and x XOR 0 = x. XOR everything together.",
+  tests:[[[2,2,1]],[[4,1,2,1,2]],[[1]],[[-7,3,3]],[[0,9,9,0,-2]]],
+  big:[()=>{const r=rng(131),a=[];for(let i=0;i<50000;i++){const v=i*13-300000;a.push(v,v)}a.push(424242);return[shuffle(r,a)]}]},
+ {id:"valid-palindrome",title:"Valid Palindrome",pattern:"Two pointers",diff:"Easy",fn:"isPalindrome",py:"is_palindrome",params:["s"],cmp:"exact",samples:3,
+  desc:["Lowercase all letters in `s` and remove everything that isn't a letter or digit.","Return `true` if what remains reads the same forwards and backwards."],
+  ex:[["s = \"A man, a plan, a canal: Panama\"","true","\"amanaplanacanalpanama\""],["s = \"race a car\"","false",""],["s = \" \"","true","Nothing remains, and empty reads the same both ways."]],
+  cons:["1 ≤ s.length ≤ 2 × 10^5","Printable ASCII characters"],hint:"Use two pointers from both ends, skipping anything that isn't a letter or digit, and compare lowercase characters.",
+  tests:[["A man, a plan, a canal: Panama"],["race a car"],[" "],["0P"],["ab_a"],["No 'x' in Nixon"]],
+  big:[()=>{const r=rng(141),al="abcdefghij0123456789",h=Array.from({length:50000},()=>al[rint(r,0,19)]).join("");return[h+", !"+[...h].reverse().join("").toUpperCase()]},()=>{const r=rng(142),al="abcdef",h=Array.from({length:50000},()=>al[rint(r,0,5)]).join("");return[h+"x"+[...h].reverse().join("")+"y"]}]},
+ {id:"max-depth-tree",title:"Maximum Depth of Binary Tree",pattern:"Trees",diff:"Easy",fn:"maxDepth",py:"max_depth",params:["root"],conv:{args:{0:"tree"}},cmp:"exact",samples:2,
+  desc:["Given the `root` of a binary tree, return its maximum depth: the number of nodes on the longest path from the root down to a leaf.","Inputs are shown in level order, with `null` for a missing child. Your function receives a `TreeNode` (fields `val`, `left`, `right`)."],
+  ex:[["root = [3,9,20,null,null,15,7]","3",""],["root = [1,null,2]","2",""]],cons:["0 ≤ number of nodes ≤ 10^4"],hint:"Depth = 1 + the larger depth of the two children, or count levels with a breadth-first search.",
+  tests:[[[3,9,20,null,null,15,7]],[[1,null,2]],[[]],[[1]],[[1,2,3,4,null,null,5,6]]],
+  big:[()=>[Array.from({length:8191},(_,i)=>i)],()=>{const a=[1];for(let i=2;i<=600;i++)a.push(null,i);return[a]}]},
+ {id:"reverse-linked-list",title:"Reverse Linked List",pattern:"Linked list",diff:"Easy",fn:"reverseList",py:"reverse_list",params:["head"],conv:{args:{0:"list"},ret:"list"},cmp:"exact",samples:2,
+  desc:["Given the `head` of a singly linked list, reverse the list and return the new head.","Lists are shown as arrays. Your function receives a `ListNode` (fields `val`, `next`) and should return one."],
+  ex:[["head = [1,2,3,4,5]","[5,4,3,2,1]",""],["head = [1,2]","[2,1]",""]],cons:["0 ≤ number of nodes ≤ 5000"],hint:"Walk the list once with three pointers: previous, current and next. Point each node back to the previous one.",
+  tests:[[[1,2,3,4,5]],[[1,2]],[[]],[[7]]],big:[()=>{const r=rng(151);return[Array.from({length:800},()=>rint(r,-5000,5000))]}]}
+];
+const REF={
+ "two-sum":(nums,t)=>{const m=new Map();for(let i=0;i<nums.length;i++){if(m.has(t-nums[i]))return[m.get(t-nums[i]),i];m.set(nums[i],i)}return[]},
+ "valid-parentheses":s=>{const st=[],P={")":"(","]":"[","}":"{"};for(const c of s){if(c in P){if(st.pop()!==P[c])return false}else st.push(c)}return st.length===0},
+ "best-time-stock":p=>{let mn=Infinity,b=0;for(const x of p){mn=Math.min(mn,x);b=Math.max(b,x-mn)}return b},
+ "longest-unique-substring":s=>{const last=new Map();let l=0,b=0;for(let r=0;r<s.length;r++){if(last.has(s[r])&&last.get(s[r])>=l)l=last.get(s[r])+1;last.set(s[r],r);b=Math.max(b,r-l+1)}return b},
+ "binary-search":(a,t)=>{let l=0,h=a.length-1;while(l<=h){const m=(l+h)>>1;if(a[m]===t)return m;if(a[m]<t)l=m+1;else h=m-1}return -1},
+ "max-subarray":a=>{let b=a[0],c=0;for(const x of a){c=Math.max(x,c+x);b=Math.max(b,c)}return b},
+ "merge-intervals":iv=>{iv.sort((p,q)=>p[0]-q[0]);const o=[];for(const [s,e] of iv){if(o.length&&s<=o[o.length-1][1])o[o.length-1][1]=Math.max(o[o.length-1][1],e);else o.push([s,e])}return o},
+ "number-of-islands":g=>{const R=g.length,C=g[0].length,seen=new Uint8Array(R*C);let n=0;for(let i=0;i<R;i++)for(let j=0;j<C;j++){if(g[i][j]!=="1"||seen[i*C+j])continue;n++;const q=[[i,j]];seen[i*C+j]=1;while(q.length){const [a,b]=q.pop();for(const [x,y] of [[a+1,b],[a-1,b],[a,b+1],[a,b-1]])if(x>=0&&y>=0&&x<R&&y<C&&g[x][y]==="1"&&!seen[x*C+y]){seen[x*C+y]=1;q.push([x,y])}}}return n},
+ "climbing-stairs":n=>{let a=1,b=1;for(let i=2;i<=n;i++)[a,b]=[b,a+b];return b},
+ "top-k-frequent":(nums,k)=>{const m=new Map();for(const x of nums)m.set(x,(m.get(x)||0)+1);return[...m.entries()].sort((p,q)=>q[1]-p[1]||p[0]-q[0]).slice(0,k).map(e=>e[0])},
+ "coin-change":(coins,amt)=>{const d=new Array(amt+1).fill(Infinity);d[0]=0;for(let x=1;x<=amt;x++)for(const c of coins)if(c<=x&&d[x-c]+1<d[x])d[x]=d[x-c]+1;return d[amt]===Infinity?-1:d[amt]},
+ "product-except-self":a=>{const n=a.length,o=new Array(n).fill(1);let p=1;for(let i=0;i<n;i++){o[i]=p;p*=a[i]}p=1;for(let i=n-1;i>=0;i--){o[i]*=p;p*=a[i]}return o.map(x=>x===0?0:x)},
+ "valid-anagram":(s,t)=>{if(s.length!==t.length)return false;const c=new Map();for(const x of s)c.set(x,(c.get(x)||0)+1);for(const x of t){if(!c.get(x))return false;c.set(x,c.get(x)-1)}return true},
+ "course-schedule":(n,pre)=>{const indeg=new Array(n).fill(0),adj=Array.from({length:n},()=>[]);for(const [a,b] of pre){adj[b].push(a);indeg[a]++}const q=[];for(let i=0;i<n;i++)if(!indeg[i])q.push(i);let done=0;while(q.length){const x=q.pop();done++;for(const y of adj[x])if(--indeg[y]===0)q.push(y)}return done===n},
+ "subsets":nums=>{let o=[[]];for(const x of nums)o=o.concat(o.map(s=>[...s,x]));return o},
+ "longest-common-subsequence":(a,b)=>{const m=b.length;let prev=new Array(m+1).fill(0);for(let i=1;i<=a.length;i++){const cur=new Array(m+1).fill(0);for(let j=1;j<=m;j++)cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);prev=cur}return prev[m]},
+ "single-number":a=>a.reduce((x,y)=>x^y,0),
+ "valid-palindrome":s=>{const t=s.toLowerCase().replace(/[^a-z0-9]/g,"");return t===[...t].reverse().join("")},
+ "max-depth-tree":a=>depthOf(toTree(a)),
+ "reverse-linked-list":a=>[...a].reverse()
+};
+
+/* ---------- judge engine ---------- */
+const JS_WORKER=[ListNode,TreeNode,toList,fromList,toTree].map(f=>f.toString()).join("\n")+`
+const conv1=(v,k)=>k==="tree"?toTree(v):k==="list"?toList(v):v;
+self.onmessage=e=>{const {code,fn,tests,conv}=e.data;let f;
+ try{f=(new Function(code+"\\n;return (typeof "+fn+"==='function')?"+fn+":undefined;"))()}catch(err){self.postMessage({t:"ce",msg:String(err&&err.message||err)});return}
+ if(typeof f!=="function"){self.postMessage({t:"ce",msg:"Function "+fn+" was not found. Keep the function name from the starter code."});return}
+ const ca=(conv&&conv.args)||{},cr=conv&&conv.ret;
+ tests.forEach((raw,i)=>{self.postMessage({t:"start",i});const logs=[],old=console.log;console.log=(...a)=>{if(logs.length<50)logs.push(a.map(x=>typeof x==="string"?x:JSON.stringify(x)).join(" "))};
+  const args=JSON.parse(JSON.stringify(raw)).map((v,j)=>conv1(v,ca[j]));const t0=performance.now();let r;
+  try{let got=f(...args);if(cr==="list")got=fromList(got);r={ok:true,got:got===undefined?null:got}}catch(err){r={ok:false,error:(err&&err.name?err.name+": ":"")+String(err&&err.message||err)}}
+  console.log=old;r.ms=performance.now()-t0;r.logs=logs.join("\\n");
+  try{self.postMessage({t:"res",i,r})}catch(err){self.postMessage({t:"res",i,r:{ok:false,error:"Your function returned a value that can't be read (return numbers, strings, booleans or arrays).",ms:r.ms,logs:r.logs}})}});
+};`;
+const PY_HELPERS=`
+import json, sys, io, time
+from typing import *
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val; self.next = next
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _to_list(a):
+    h = None
+    for v in reversed(a or []): h = ListNode(v, h)
+    return h
+def _from_list(h):
+    o = []; n = 0
+    while h is not None and n < 200000:
+        o.append(h.val); h = h.next; n += 1
+    return o
+def _to_tree(a):
+    if not a or a[0] is None: return None
+    root = TreeNode(a[0]); q = [root]; i = 1; h = 0
+    while h < len(q) and i < len(a):
+        n = q[h]; h += 1
+        if i < len(a) and a[i] is not None:
+            n.left = TreeNode(a[i]); q.append(n.left)
+        i += 1
+        if i < len(a) and a[i] is not None:
+            n.right = TreeNode(a[i]); q.append(n.right)
+        i += 1
+    return root
+def _conv(v, k):
+    return _to_tree(v) if k == "tree" else _to_list(v) if k == "list" else v
+def _saans_run(code, fn, tests_json, conv_json):
+    import js
+    sys.setrecursionlimit(3000)
+    ns = {"ListNode": ListNode, "TreeNode": TreeNode}
+    exec("from typing import *", ns)
+    try:
+        exec(code, ns)
+    except Exception as e:
+        return json.dumps({"ce": type(e).__name__ + ": " + str(e)})
+    f = ns.get(fn)
+    if f is None and "Solution" in ns:
+        try: f = getattr(ns["Solution"](), fn, None)
+        except Exception: f = None
+    if not callable(f):
+        return json.dumps({"ce": "Function " + fn + " was not found. Keep the function name from the starter code."})
+    tests = json.loads(tests_json); conv = json.loads(conv_json); ca = conv.get("args", {}); cr = conv.get("ret")
+    for i, raw in enumerate(tests):
+        js.saansStart(i)
+        args = [_conv(v, ca.get(str(j))) for j, v in enumerate(raw)]
+        buf = io.StringIO(); old = sys.stdout; sys.stdout = buf
+        t0 = time.perf_counter()
+        try:
+            got = f(*args)
+            if cr == "list": got = _from_list(got)
+            res = {"ok": True, "got": got}
+        except RecursionError:
+            res = {"ok": False, "error": "RecursionError: recursion went too deep. Try an iterative approach."}
+        except Exception as e:
+            res = {"ok": False, "error": type(e).__name__ + ": " + str(e)}
+        finally:
+            sys.stdout = old
+        res["ms"] = (time.perf_counter() - t0) * 1000
+        res["logs"] = buf.getvalue()[-2000:]
+        try:
+            s = json.dumps(res, default=lambda o: sorted(o) if isinstance(o, set) else str(o))
+        except Exception:
+            s = json.dumps({"ok": False, "error": "Your function returned a value that can't be read.", "ms": res["ms"], "logs": res["logs"]})
+        js.saansResult(i, s)
+    return json.dumps({"done": True})
+`;
+const PY_WORKER=`let py=null,ready=null;
+self.saansStart=i=>self.postMessage({t:"start",i});
+self.saansResult=(i,s)=>self.postMessage({t:"res",i,r:JSON.parse(s)});
+self.onmessage=async e=>{const d=e.data;
+ if(!ready){self.postMessage({t:"loading"});ready=(async()=>{importScripts(d.base+"pyodide.js");py=await loadPyodide({indexURL:d.base});py.runPython(d.helpers)})()}
+ try{await ready}catch(err){self.postMessage({t:"loadfail",msg:String(err&&err.message||err)});return}
+ try{py.globals.set("_c",d.code);py.globals.set("_f",d.fn);py.globals.set("_t",JSON.stringify(d.tests));py.globals.set("_v",JSON.stringify(d.conv||{}));
+  const out=JSON.parse(py.runPython("_saans_run(_c,_f,_t,_v)"));if(out.ce)self.postMessage({t:"ce",msg:out.ce});else self.postMessage({t:"end"})}
+ catch(err){self.postMessage({t:"ce",msg:String(err&&err.message||err).split("\\n").slice(-3).join(" ")})}
+};`;
+let pyW=null,jsBlob=null,pyBlob=null,noWorkers=false;
+function makeWorker(src,cache){try{const url=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));return new Worker(url)}catch(e){return null}}
+function guardLoops(code){const ins=[];const re=/\b(for|while)\s*\(/g;let m;while((m=re.exec(code))){let i=m.index+m[0].length,d=1;while(i<code.length&&d){if(code[i]==="(")d++;else if(code[i]===")")d--;i++}let j=i;while(/\s/.test(code[j]||""))j++;if(code[j]==="{")ins.push(j+1)}
+ const re2=/\bdo\s*\{/g;while((m=re2.exec(code)))ins.push(m.index+m[0].length);ins.sort((a,b)=>b-a);let out=code;for(const k of ins)out=out.slice(0,k)+"__g();"+out.slice(k);return out}
+function runInline(code,fn,tests,conv,limit){
+ const out={results:[]};let f,t0=0,cnt=0;const __g=()=>{if(++cnt%5000===0&&performance.now()-t0>limit)throw new Error("__TLE__")};
+ try{f=(new Function("__g","ListNode","TreeNode",guardLoops(code)+"\n;return (typeof "+fn+"==='function')?"+fn+":undefined;"))(__g,ListNode,TreeNode)}catch(err){out.ce=String(err&&err.message||err);return out}
+ if(typeof f!=="function"){out.ce="Function "+fn+" was not found. Keep the function name from the starter code.";return out}
+ const ca=(conv&&conv.args)||{},cr=conv&&conv.ret;
+ for(let i=0;i<tests.length;i++){const args=clone(tests[i]).map((v,j)=>ca[j]==="tree"?toTree(v):ca[j]==="list"?toList(v):v);t0=performance.now();cnt=0;
+  try{let got=f(...args);if(cr==="list")got=fromList(got);out.results[i]={ok:true,got:got===undefined?null:clone(got),ms:performance.now()-t0,logs:""}}
+  catch(err){if(String(err&&err.message)==="__TLE__"){out.results[i]={ok:false,tle:true,ms:limit};out.tleAt=i;return out}out.results[i]={ok:false,error:(err&&err.name?err.name+": ":"")+String(err&&err.message||err),ms:performance.now()-t0,logs:""}}}
+ return out;
+}
+function judge(p,lang,code,tests,onStatus){
+ const fn=lang==="python"?p.py:p.fn,limit=lang==="python"?8000:2500,conv=p.conv||{};
+ if(lang==="javascript"&&noWorkers)return Promise.resolve(runInline(code,fn,tests,conv,limit));
+ return new Promise(resolve=>{
+  const results=[];let cur=-1,t0=0,done=false,got=0;
+  let w=lang==="python"?(pyW||(pyW=makeWorker(PY_WORKER))):makeWorker(JS_WORKER);
+  if(!w){if(lang==="python")return resolve({ce:"Python can't start in this view. Open Saans from its website (or the GitHub version) to use Python, or switch to JavaScript here."});noWorkers=true;return resolve(runInline(code,fn,tests,conv,limit))}
+  const end=extra=>{if(done)return;done=true;clearInterval(wd);if(lang!=="python")w.terminate();resolve(Object.assign({results},extra||{}))};
+  const wd=setInterval(()=>{if(cur>=0&&!results[cur]&&performance.now()-t0>limit){results[cur]={ok:false,tle:true,ms:limit};w.terminate();if(lang==="python")pyW=null;end({tleAt:cur})}},100);
+  w.onmessage=e=>{const d=e.data;
+   if(d.t==="start"){cur=d.i;t0=performance.now()}
+   else if(d.t==="res"){results[d.i]=d.r;got++;if(got===tests.length&&lang!=="python")end()}
+   else if(d.t==="end")end();
+   else if(d.t==="ce")end({ce:d.msg});
+   else if(d.t==="loading")onStatus&&onStatus("Loading Python. The first time takes a few seconds…");
+   else if(d.t==="loadfail"){pyW=null;end({ce:"Python couldn't load here ("+d.msg.slice(0,80)+"). Check your internet, or use JavaScript."})}
+  };
+  w.onerror=ev=>{ev.preventDefault&&ev.preventDefault();if(cur<0&&lang==="javascript"){done=true;clearInterval(wd);noWorkers=true;resolve(runInline(code,fn,tests,conv,limit));return}if(lang==="python")pyW=null;end({ce:ev.message||"The code runner stopped unexpectedly."})};
+  w.postMessage({code,fn,tests,conv,base:PYO,helpers:PY_HELPERS});
+ });
+}
+const normV=(v,c)=>{if(c==="sorted"&&Array.isArray(v))return[...v].sort((a,b)=>a<b?-1:a>b?1:0);if(c==="nested"&&Array.isArray(v))return v.map(x=>Array.isArray(x)?JSON.stringify([...x].sort((a,b)=>a-b)):JSON.stringify(x)).sort();return v};
+const sameV=(a,b,c)=>JSON.stringify(normV(a,c))===JSON.stringify(normV(b,c));
+const fmtMs=ms=>ms<1?"<1 ms":Math.round(ms)+" ms";
+const showV=v=>{const s=JSON.stringify(v);if(s===undefined)return"undefined";return s.length>260?s.slice(0,240)+"… (large, "+s.length.toLocaleString("en-IN")+" characters)":s};
+
+/* ---------- practice state & views ---------- */
+let curP=null,addMode=false,running=false,pFilter={pat:"",diff:"",st:""};
+const att={};// per problem: {start, hint, misses}
+const allProbs=()=>[...PROBS,...PR.custom];
+const getP=id=>allProbs().find(p=>p.id===id);
+const bigCache={};
+const fullTests=p=>{if(p.custom)return p.tests.map(t=>t.args);if(!bigCache[p.id])bigCache[p.id]=(p.big||[]).map(g=>g());return[...p.tests,...bigCache[p.id]]};
+const expectedFor=(p,tests)=>p.custom?p.tests.map(t=>t.expected):tests.map(a=>REF[p.id](...clone(a)));
+function starter(p,lang){
+ const nm=lang==="python"?p.py:p.fn,ps=p.params.join(", ");
+ const note=p.conv?(lang==="python"?(p.conv.args&&Object.values(p.conv.args).includes("tree")?"# TreeNode(val, left, right) is provided.\n":"# ListNode(val, next) is provided.\n"):(p.conv.args&&Object.values(p.conv.args).includes("tree")?"// TreeNode(val, left, right) is provided.\n":"// ListNode(val, next) is provided.\n")):"";
+ return lang==="python"?`${note}def ${nm}(${ps}):\n    # Write your solution here\n    pass\n`:`${note}function ${nm}(${ps}) {\n  // Write your solution here\n  \n}\n`;
+}
+const codeKey=(p,lang)=>p.id+"|"+lang;
+const md=t=>esc(t).replace(/`([^`]+)`/g,"<code>$1</code>");
+const status=p=>PR.solved[p.id]?"solved":(PR.subs[p.id]||[]).length?"tried":"";
+function vPractice(){
+ if(addMode)return vAddProblem();
+ if(curP&&getP(curP))return vProblem(getP(curP));
+ const list=allProbs().filter(p=>(!pFilter.pat||p.pattern===pFilter.pat)&&(!pFilter.diff||p.diff===pFilter.diff)&&(!pFilter.st||(pFilter.st==="solved"?status(p)==="solved":status(p)!=="solved")));
+ const solved=allProbs().filter(p=>PR.solved[p.id]).length,pats=[...new Set(allProbs().map(p=>p.pattern))];
+ return`${exampleBar()}<div class="head" style="margin-top:${S.example?"18px":"0"}"><div><h2>Practice</h2><p class="muted" style="margin:4px 0 0">Write code, run it on samples, then submit against hidden tests. Accepted problems go straight into your DSA log with a revisit date.</p></div><button class="btn" data-pact="add">Add your own problem</button></div>
+ <div class="row" style="margin:14px 0;justify-content:space-between"><div class="row">
+  <label for="pf-pat" class="sr-only">Pattern</label><select id="pf-pat" style="width:auto"><option value="">All patterns</option>${pats.map(x=>`<option${pFilter.pat===x?" selected":""}>${esc(x)}</option>`).join("")}</select>
+  <div class="seg">${[["","All"],["Easy","Easy"],["Medium","Medium"]].map(([v,l])=>`<button data-pact="fdiff" data-v="${v}" aria-pressed="${pFilter.diff===v}">${l}</button>`).join("")}</div>
+  <div class="seg">${[["","Any status"],["todo","Not solved"],["solved","Solved"]].map(([v,l])=>`<button data-pact="fst" data-v="${v}" aria-pressed="${pFilter.st===v}">${l}</button>`).join("")}</div></div>
+  <span class="muted"><b style="color:var(--ink)">${solved}</b> of ${allProbs().length} solved</span></div>
+ <div class="card scroll"><table class="stack plist"><thead><tr><th style="width:2.5em"></th><th>Problem</th><th>Pattern</th><th>Level</th><th>Last result</th></tr></thead><tbody>
+ ${list.map(p=>{const st=status(p),last=(PR.subs[p.id]||[]).slice(-1)[0];return`<tr data-pact="open" data-id="${esc(p.id)}" tabindex="0" class="prow"><td data-l="Status">${st==="solved"?'<span class="tick ok" aria-label="Solved">✓</span>':st==="tried"?'<span class="tick tried" aria-label="Tried">•</span>':'<span class="tick" aria-hidden="true"></span>'}</td><td data-l="Problem"><b>${esc(p.title)}</b>${p.custom?' <span class="tag">Yours</span>':""}</td><td data-l="Pattern">${esc(p.pattern)}</td><td data-l="Level"><span class="tag ${p.diff==="Easy"?"ok":"mid"}">${esc(p.diff)}</span></td><td data-l="Last result">${last?`<span class="${last.v==="Accepted"?"okt":"badt"}">${esc(last.v)}</span>`:'<span class="muted">—</span>'}</td></tr>`}).join("")||`<tr><td colspan="5" class="muted">No problems match these filters.</td></tr>`}
+ </tbody></table></div>`;
+}
+function vProblem(p){
+ const lang=PR.lang,code=PR.code[codeKey(p,lang)]??starter(p,lang),subs=(PR.subs[p.id]||[]).slice(-8).reverse();
+ if(!att[p.id])att[p.id]={start:Date.now(),hint:false,misses:0};
+ const sample=p.custom?p.tests.slice(0,p.samples).map(t=>t.args):p.tests.slice(0,p.samples);
+ return`<div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="btn small" data-pact="back">← All problems</button>${p.custom?`<button class="btn small" data-pact="delc" data-id="${esc(p.id)}">Delete this problem</button>`:""}</div>
+ <div class="pv">
+  <section class="card stmt">
+   <div class="head"><h2 style="font-size:26px">${esc(p.title)}</h2><span class="row"><span class="tag ${p.diff==="Easy"?"ok":"mid"}">${esc(p.diff)}</span><span class="tag">${esc(p.pattern)}</span>${PR.solved[p.id]?'<span class="tag ok">Solved</span>':""}</span></div>
+   ${(p.desc||[]).map(x=>`<p>${md(x)}</p>`).join("")}
+   ${(p.ex||[]).map((x,i)=>`<div><b>Example ${i+1}</b><pre class="ex">Input: ${esc(x[0])}\nOutput: ${esc(x[1])}${x[2]?"\nWhy: "+esc(x[2]):""}</pre></div>`).join("")}
+   ${p.custom&&!(p.ex||[]).length?sample.map((a,i)=>`<div><b>Example ${i+1}</b><pre class="ex">Input: ${esc(showV(a))}\nOutput: ${esc(showV(p.tests[i].expected))}</pre></div>`).join(""):""}
+   ${(p.cons||[]).length?`<b>Constraints</b><ul class="cons">${p.cons.map(c=>`<li>${md(c)}</li>`).join("")}</ul>`:""}
+   ${p.hint?`<details id="hintbox"${att[p.id].hint?" open":""}><summary>Need a hint?</summary><p>${md(p.hint)}</p><p class="hint" style="margin:0">Opening the hint is fine. It just schedules this problem a little sooner.</p></details>`:""}
+   ${subs.length?`<h3 style="margin-top:8px">Your submissions</h3><div class="scroll"><table class="subs"><tbody>${subs.map(s=>`<tr><td class="${s.v==="Accepted"?"okt":"badt"}">${esc(s.v)}</td><td>${s.passed}/${s.total}</td><td>${esc(s.lang==="python"?"Python":"JavaScript")}</td><td class="muted">${s.ms!=null?fmtMs(s.ms):""}</td><td class="muted">${nice(s.at.slice(0,10))}</td></tr>`).join("")}</tbody></table></div>`:""}
+  </section>
+  <section class="card ide">
+   <div class="row" style="justify-content:space-between"><label for="pl-lang" class="row" style="gap:8px;font-weight:600">Language<select id="pl-lang" style="width:auto">${[["javascript","JavaScript"],["python","Python 3"]].map(([v,l])=>`<option value="${v}"${v===lang?" selected":""}>${l}</option>`).join("")}</select></label><span class="muted small">Ctrl + Enter runs the samples</span></div>
+   <label for="pl-code" class="sr-only">Your code</label><textarea id="pl-code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">${esc(code)}</textarea>
+   <details><summary class="small" style="cursor:pointer;font-weight:600">Try your own input</summary><label for="pl-custom" class="small muted" style="margin-top:8px">One JSON array with the arguments, in order: ${esc(p.params.join(", "))}<textarea id="pl-custom" class="code" style="min-height:64px" spellcheck="false">${esc(JSON.stringify(sample[0]||[]))}</textarea></label><button class="btn small" data-pact="custom" style="margin-top:8px">Run this input</button></details>
+   <div class="row"><button class="btn" data-pact="run">Run samples</button><button class="btn primary" data-pact="submit">Submit</button><button class="btn small" data-pact="reset">Reset code</button></div>
+   <div id="pl-out" aria-live="polite"><p class="muted small" style="margin:0">Run checks the ${sample.length} sample${sample.length>1?"s":""}. Submit checks ${p.custom?p.tests.length:fullTests(p).length} tests, including larger hidden ones.</p></div>
+  </section>
+ </div>`;
+}
+function vAddProblem(){
+ return`<div class="row" style="margin-bottom:12px"><button class="btn small" data-pact="back">← All problems</button></div>
+ <section class="card"><h2>Add your own problem</h2><p class="muted" style="margin:0">Add a question from your class, a book or an interview, with test cases. It stays in this browser and works with Run and Submit like the others.</p>
+ <form id="cform" style="display:grid;gap:12px;margin-top:8px">
+  <div class="grid2" style="gap:12px"><label for="c-title">Title<input id="c-title" required maxlength="80" placeholder="e.g. Second Largest Number"></label>
+  <div class="grid2" style="gap:12px"><label for="c-pat">Pattern<select id="c-pat">${PATTERNS.map(x=>`<option>${esc(x)}</option>`).join("")}</select></label><label for="c-diff">Level<select id="c-diff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label></div></div>
+  <label for="c-desc">Problem statement<textarea id="c-desc" required rows="4" placeholder="Describe the task, the input and what to return."></textarea></label>
+  <div class="grid2" style="gap:12px"><label for="c-fn">Function name<input id="c-fn" required pattern="[A-Za-z_][A-Za-z0-9_]*" value="solve"></label><label for="c-params">Parameters (comma separated)<input id="c-params" required value="nums"></label></div>
+  <label for="c-tests">Test cases, one per line: {"args": [...], "expected": ...}<textarea id="c-tests" class="code" required rows="6" spellcheck="false">{"args": [[3, 9, 4]], "expected": 4}
+{"args": [[10, 10, 2]], "expected": 2}
+{"args": [[-1, -5]], "expected": -5}</textarea></label>
+  <div class="grid2" style="gap:12px"><label for="c-samples">Visible sample tests<input id="c-samples" type="number" min="1" value="2"></label><label for="c-cmp">Compare output<select id="c-cmp"><option value="exact">Exactly</option><option value="sorted">Any order (list)</option><option value="nested">Any order (list of lists)</option></select></label></div>
+  <div id="c-err"></div>
+  <button class="btn primary" type="submit">Save problem</button>
+ </form></section>`;
+}
+function judgeOutcome(p,tests,exp,res){
+ if(res.ce)return{v:"Compile Error",passed:0,total:tests.length,msg:res.ce};
+ let passed=0,first=-1,v="Accepted",ms=0;
+ for(let i=0;i<tests.length;i++){const r=res.results[i];if(!r){if(first<0){first=i;v="Time Limit Exceeded"}break}ms=Math.max(ms,r.ms||0);
+  const ok=r.ok&&sameV(r.got,exp[i],p.cmp);if(ok)passed++;else if(first<0){first=i;v=r.tle?"Time Limit Exceeded":!r.ok?"Runtime Error":"Wrong Answer"}}
+ return{v,passed,total:tests.length,first,ms};
+}
+function testRow(i,a,e,r,p,hidden){
+ const ok=r&&r.ok&&sameV(r.got,e,p.cmp);
+ return`<details class="trow ${ok?"pass":"fail"}"${!ok?" open":""}><summary><span class="${ok?"okt":"badt"}">${ok?"✓":"✗"}</span> ${hidden?"Hidden test":"Test"} ${i+1}${r&&r.ms!=null&&!r.tle?` <span class="muted small">${fmtMs(r.ms)}</span>`:""}</summary>
+  <pre class="ex">Input: ${esc(showV(a))}\nExpected: ${esc(showV(e))}\n${!r?"Not run":r.tle?"Stopped: took too long":r.ok?"Your output: "+esc(showV(r.got)):"Error: "+esc(r.error)}${r&&r.logs?"\n\nPrinted:\n"+esc(String(r.logs).slice(0,800)):""}</pre></details>`;
+}
+async function runCode(kind){
+ if(running)return;const p=getP(curP);if(!p)return;const out=$("#pl-out"),lang=PR.lang,code=$("#pl-code").value;
+ PR.code[codeKey(p,lang)]=code;psave();
+ let tests,exp;
+ try{
+  if(kind==="custom"){const a=JSON.parse($("#pl-custom").value);if(!Array.isArray(a))throw new Error("Use a JSON array of arguments.");if(a.length!==p.params.length)throw new Error("This function takes "+p.params.length+" argument"+(p.params.length>1?"s":"")+".");tests=[a];exp=p.custom?[null]:[REF[p.id](...clone(a))]}
+  else if(kind==="run"){tests=p.custom?p.tests.slice(0,p.samples).map(t=>t.args):p.tests.slice(0,p.samples);exp=p.custom?p.tests.slice(0,p.samples).map(t=>t.expected):expectedFor(p,tests)}
+  else{tests=fullTests(p);exp=expectedFor(p,tests)}
+ }catch(err){out.innerHTML=`<div class="verdict bad"><b>Check your input</b><p>${esc(err.message)}</p></div>`;return}
+ running=true;document.querySelectorAll("[data-pact=run],[data-pact=submit],[data-pact=custom]").forEach(b=>b.disabled=true);
+ out.innerHTML=`<p class="muted">${kind==="submit"?"Checking "+tests.length+" tests…":"Running…"}</p>`;
+ const res=await judge(p,lang,code,tests,msg=>{out.innerHTML=`<p class="muted">${esc(msg)}</p>`});
+ running=false;document.querySelectorAll("[data-pact=run],[data-pact=submit],[data-pact=custom]").forEach(b=>b.disabled=false);
+ if(kind==="custom"){const r=res.results&&res.results[0];out.innerHTML=res.ce?`<div class="verdict bad"><b>Compile Error</b><pre class="ex">${esc(res.ce)}</pre></div>`:`<pre class="ex">Input: ${esc(showV(tests[0]))}\n${!r?"Stopped: took too long":r.ok?"Your output: "+esc(showV(r.got)):"Error: "+esc(r.error)}${p.custom?"":"\nExpected: "+esc(showV(exp[0]))}${r&&r.logs?"\n\nPrinted:\n"+esc(r.logs):""}</pre>`;return}
+ const o=judgeOutcome(p,tests,exp,res);
+ if(kind==="run"){out.innerHTML=`<div class="verdict ${o.v==="Accepted"?"ok":"bad"}"><b>${o.v==="Accepted"?"All samples pass":esc(o.v)}</b><span>${o.passed} of ${o.total} samples</span></div>${o.msg?`<pre class="ex">${esc(o.msg)}</pre>`:""}${res.ce?"":tests.map((a,i)=>testRow(i,a,exp[i],res.results[i],p,false)).join("")}${o.v==="Accepted"?'<p class="small muted">Looks good. Submit to check the hidden tests too.</p>':""}`;return}
+ (PR.subs[p.id]=PR.subs[p.id]||[]).push({at:new Date().toISOString(),lang,v:o.v,passed:o.passed,total:o.total,ms:o.v==="Accepted"?o.ms:null});
+ const a=att[p.id]||(att[p.id]={start:Date.now(),hint:false,misses:0});
+ let extra="";
+ if(o.v==="Accepted"){const first=!PR.solved[p.id];PR.solved[p.id]=today();const days=logAccepted(p,a);a.misses=0;
+  extra=`<p>${first?"Solved.":"Solved again."} ${days?`Added to your DSA log. You'll revisit it in ${days} day${days>1?"s":""}.`:""}</p>`}
+ else{a.misses++;const f=o.first;
+  extra=(o.msg?`<pre class="ex">${esc(o.msg)}</pre>`:f>=0?testRow(f,tests[f],exp[f],res.results[f],p,f>=p.samples):"")+(o.v==="Time Limit Exceeded"?'<p class="small muted">Your code is correct on smaller inputs but too slow on a large one. Look for a faster approach (often O(n) or O(n log n)).</p>':"")+
+   (a.misses>=2?`<div class="calm"><p>That's ${a.misses} misses in a row. Pause for three slow breaths, then read the problem once more before changing code.</p><button class="btn small" data-pact="breathe">Breathe three times</button></div>`:"")}
+ psave();
+ out.innerHTML=`<div class="verdict ${o.v==="Accepted"?"ok":"bad"}"><b>${esc(o.v)}</b><span>${o.passed} of ${o.total} tests${o.v==="Accepted"?" · slowest "+fmtMs(o.ms):""}</span></div>${extra}`;
+ if(o.v==="Accepted")toast("Accepted. Well done.");
+}
+function logAccepted(p,a){
+ if(p.custom&&!PATTERNS.includes(p.pattern))return 0;
+ const o=a.hint?"hint":"solo",mins=Math.max(1,Math.min(300,Math.round((Date.now()-a.start)/60000)));
+ const subs=PR.subs[p.id]||[],lastBad=[...subs].reverse().find(s=>s.v!=="Accepted");
+ const mistake=!lastBad?"None":lastBad.v==="Time Limit Exceeded"?"Wrong approach":lastBad.v==="Wrong Answer"?"Missed edge case":"Bug in code";
+ let e=S.problems.find(x=>x.name===p.title);
+ if(e){e.interval=o==="solo"?Math.max(7,Math.round((e.interval||3)*2.5)):3;e.next=addDays(today(),e.interval);e.hist.push({d:today(),s:SCORE[o]})}
+ else{const gap=o==="solo"?7:3;e={id:uid(),name:p.title,link:"",pattern:p.pattern,diff:p.diff==="Hard"?"Hard":p.diff,outcome:o,mistake,minutes:mins,note:"Solved in Saans Practice",date:today(),interval:gap,next:addDays(today(),gap),hist:[{d:today(),s:SCORE[o]}]};S.problems.push(e)}
+ save();return e.interval;
+}
+function practiceAfterRender(){
+ const hb=$("#hintbox");if(hb)hb.addEventListener("toggle",()=>{if(hb.open&&att[curP]){att[curP].hint=true}});
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-pact]");if(!b)return;const a=b.dataset.pact;
+ if(a==="open"){curP=b.dataset.id;addMode=false;render();scrollTo({top:$("nav.tabs").offsetTop,behavior:"smooth"})}
+ else if(a==="back"){if(curP){const c=$("#pl-code"),p=getP(curP);if(c&&p){PR.code[codeKey(p,PR.lang)]=c.value;psave()}}curP=null;addMode=false;render()}
+ else if(a==="add"){addMode=true;curP=null;render()}
+ else if(a==="fdiff"){pFilter.diff=b.dataset.v;render()}
+ else if(a==="fst"){pFilter.st=b.dataset.v;render()}
+ else if(a==="run"||a==="submit"||a==="custom")runCode(a);
+ else if(a==="reset"){if(armed(b)){const p=getP(curP);delete PR.code[codeKey(p,PR.lang)];psave();$("#pl-code").value=starter(p,PR.lang)}}
+ else if(a==="breathe"){scrollTo({top:0,behavior:"smooth"});startBreath({cycles:3,label:"Reset"})}
+ else if(a==="delc"){if(armed(b)){PR.custom=PR.custom.filter(p=>p.id!==b.dataset.id);delete PR.subs[b.dataset.id];delete PR.solved[b.dataset.id];psave();curP=null;render();toast("Problem deleted")}}
+});
+document.addEventListener("keydown",e=>{
+ const t=e.target;
+ if(t.classList&&t.classList.contains("prow")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.click();return}
+ if(t.id!=="pl-code"&&t.id!=="pl-custom")return;
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();runCode(t.id==="pl-custom"?"custom":"run");return}
+ if(t.id!=="pl-code")return;
+ const ind=PR.lang==="python"?"    ":"  ",v=t.value,s=t.selectionStart,en=t.selectionEnd;
+ if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();t.setRangeText(ind,s,en,"end");t.dispatchEvent(new Event("input",{bubbles:true}))}
+ else if(e.key==="Tab"&&e.shiftKey){e.preventDefault();const ls=v.lastIndexOf("\n",s-1)+1;if(v.slice(ls,ls+ind.length)===ind){t.setRangeText("",ls,ls+ind.length,"preserve");t.selectionStart=t.selectionEnd=Math.max(ls,s-ind.length)}}
+ else if(e.key==="Enter"&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){const ls=v.lastIndexOf("\n",s-1)+1,line=v.slice(ls,s),cur=(line.match(/^\s*/)||[""])[0],more=/[:{\[(]\s*$/.test(line)?ind:"";e.preventDefault();t.setRangeText("\n"+cur+more,s,en,"end");t.dispatchEvent(new Event("input",{bubbles:true}))}
+});
+let pTmr;
+document.addEventListener("input",e=>{if(e.target.id==="pl-code"){clearTimeout(pTmr);pTmr=setTimeout(()=>{const p=getP(curP);if(p){PR.code[codeKey(p,PR.lang)]=e.target.value;psave()}},400)}});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.id==="pf-pat"){pFilter.pat=t.value;render()}
+ if(t.id==="pl-lang"){const p=getP(curP);PR.code[codeKey(p,PR.lang)]=$("#pl-code").value;PR.lang=t.value;psave();$("#pl-code").value=PR.code[codeKey(p,PR.lang)]??starter(p,PR.lang);$("#pl-out").innerHTML=`<p class="muted small" style="margin:0">${PR.lang==="python"?"Python runs in your browser. The first run downloads it once (about 10 MB).":"JavaScript runs in your browser."}</p>`}
+});
+document.addEventListener("submit",e=>{
+ if(e.target.id!=="cform")return;e.preventDefault();const err=$("#c-err");
+ try{const fn=$("#c-fn").value.trim(),params=$("#c-params").value.split(",").map(x=>x.trim()).filter(Boolean);
+  if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(fn))throw new Error("The function name can only use letters, digits and _.");
+  if(!params.length||params.some(x=>!/^[A-Za-z_][A-Za-z0-9_]*$/.test(x)))throw new Error("Parameter names can only use letters, digits and _.");
+  const lines=$("#c-tests").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  const tests=lines.map((l,i)=>{let o;try{o=JSON.parse(l)}catch(x){throw new Error("Line "+(i+1)+" isn't valid JSON.")}if(!o||!Array.isArray(o.args)||!("expected" in o))throw new Error("Line "+(i+1)+" needs \"args\" (an array) and \"expected\".");if(o.args.length!==params.length)throw new Error("Line "+(i+1)+" has "+o.args.length+" argument(s) but the function takes "+params.length+".");return{args:o.args,expected:o.expected}});
+  if(!tests.length)throw new Error("Add at least one test case.");
+  const p={id:"c-"+uid(),custom:true,title:$("#c-title").value.trim(),pattern:$("#c-pat").value,diff:$("#c-diff").value,fn,py:fn,params,cmp:$("#c-cmp").value,samples:Math.max(1,Math.min(tests.length,+$("#c-samples").value||1)),desc:$("#c-desc").value.trim().split(/\n\s*\n/),ex:[],cons:[],hint:"",tests};
+  PR.custom.push(p);psave();addMode=false;curP=p.id;render();toast("Problem saved. Try solving it.")}
+ catch(x){err.innerHTML=`<div class="verdict bad"><b>Can't save yet</b><p>${esc(x.message)}</p></div>`}
+});
 
 /* ---------- events ---------- */
 let outcome="solo";
@@ -391,7 +882,7 @@ document.addEventListener("click",e=>{
  else if(a==="dstep"||a==="dconf"||a==="dtoday"){const c=b.closest("[data-k]"),k=c.dataset.k,item=c.dataset.item,D=DESIGN[k];const x=S.design[k][item]||(S.design[k][item]={conf:0,steps:D.steps.map(()=>0),date:"",note:""});
   if(a==="dstep")x.steps[+b.dataset.i]=x.steps[+b.dataset.i]?0:1;if(a==="dconf")x.conf=+v;if(a==="dtoday"){x.date=today();toast("Marked as practised today")}save();render()}
  else if(a==="clearex"){if(armed(b)){S={example:false,mode:S.mode,blen:S.blen,problems:[],design:{lld:{},hld:{}},sessions:[],breaths:[],focus:null};save();rerender();toast("Fresh start. Breathe, then log your first problem.")}}
- else if(a==="wipe"){if(armed(b)){try{localStorage.removeItem(KEY)}catch(err){}S={example:false,mode:"sigh",blen:3,problems:[],design:{lld:{},hld:{}},sessions:[],breaths:[],focus:null};save();rerender();toast("All data cleared")}}
+ else if(a==="wipe"){if(armed(b)){try{localStorage.removeItem(KEY);localStorage.removeItem(PKEY)}catch(err){}PR={lang:"javascript",code:{},subs:{},custom:[],solved:{}};curP=null;S={example:false,mode:"sigh",blen:3,problems:[],design:{lld:{},hld:{}},sessions:[],breaths:[],focus:null};save();rerender();toast("All data cleared")}}
  else if(a==="copy"){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast("Backup copied. Paste it into a .json file to keep it."),()=>toast("Copy blocked here. Try in your own browser."))}
 });
 document.addEventListener("submit",e=>{
